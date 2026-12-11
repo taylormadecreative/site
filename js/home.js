@@ -350,7 +350,7 @@
   }
 
   /* ---------- AI FILMS · three screens preview muted while the strip is on screen; a click opens the film with sound ---------- */
-  const ai = $("[data-ai]");
+  const ai = $(".hm-ai[data-ai]"); // the Podcast app page has its own [data-ai] card
   if (ai) {
     const vids = $$("video", ai), btn = $("[data-ai-pause]", ai);
     let seen = false, held = !canAuto(), theater = false, covered = false;
