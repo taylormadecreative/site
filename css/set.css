@@ -1,0 +1,97 @@
+/* ============================================================
+   THE SET · one table, filmed in Blender and scrubbed by scroll.
+   The default markup is three stills with their lines (phones,
+   short screens, reduced motion, data saver). .is-live turns it
+   into the sticky film. Also: the laptop and phones in 01 and 05.
+   ============================================================ */
+.hm-set { position: relative; background: #000; color: var(--paper); }
+.hm-set__h {
+  font-family: var(--cond); font-weight: 700; font-synthesis: none; text-wrap: balance;
+  font-size: clamp(54px, min(6.7vw, 12vh), 136px); line-height: .9; letter-spacing: -.005em; margin: 0;
+}
+.hm-set__k { font-weight: 600; font-size: 16px; color: var(--gold); margin: 0 0 14px; }
+.hm-set__p { margin: 20px 0 0; font-size: clamp(17px, 1.35vw, 22px); line-height: 1.4; color: var(--soft-on-ink); max-width: 32ch; }
+.hm-set__p a { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.hm-set .hm-acts { margin-top: 28px; }
+
+/* stills version */
+.hm-set:not(.is-live) .hm-set__beat[data-film] { display: none; }
+.hm-set__still { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.hm-set__still[data-src*="set-"] { object-position: 22% 50%; }
+.hm-set__still[data-src*="photo"] { aspect-ratio: 4 / 5; object-position: 50% 92%; }
+.hm-set__still[data-src*="wide-"] { aspect-ratio: 16 / 9; }
+.hm-set:not(.is-live) .hm-set__say { padding: 26px var(--g) 64px; max-width: 640px; }
+.hm-set:not(.is-live) :is(.hm-set__box, .hm-set__flash, .hm-set__bar) { display: none; }
+@media (min-width: 760px) {
+  .hm-set:not(.is-live) .hm-set__beat { display: grid; grid-template-columns: 3fr 2fr; align-items: center; }
+  .hm-set:not(.is-live) .hm-set__say { padding: 32px var(--g); }
+}
+
+/* the film */
+.hm-set.is-live { height: 620svh; }
+.is-live .hm-set__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #000; }
+.is-live .hm-set__still { display: none; }
+/* a 16:9 box that always covers the screen: the canvas and the real photograph share it, so they line up */
+.hm-set__box { position: absolute; left: 50%; top: 50%; width: max(100%, calc(100svh * 16 / 9)); aspect-ratio: 16 / 9; transform: translate(-50%, -50%); }
+.hm-set__box canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hm-set__photo { position: absolute; left: 31.25%; top: 0; width: 37.5%; height: 100%; opacity: 0; transition: opacity .28s ease; box-shadow: 0 0 0 100vmax rgba(8, 8, 10, .62); }
+.hm-set__photo.is-on { opacity: 1; }
+.hm .hm-set__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hm-set__flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+.hm-set__flash.is-go { animation: hm-set-flash .7s ease-out both; }
+@keyframes hm-set-flash { 0% { opacity: 0; } 16% { opacity: .82; } 100% { opacity: 0; } }
+
+.is-live .hm-set__beat { position: absolute; inset: 0; opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity .3s ease, transform .4s var(--ease-out), visibility 0s .3s; pointer-events: none; }
+.is-live .hm-set__beat.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .35s ease, transform .5s var(--ease-out), visibility 0s; }
+.is-live .hm-set__beat.is-on a { pointer-events: auto; }
+.is-live .hm-set__say { position: absolute; top: max(calc(var(--nav-h) + 4vh), 12vh); }
+.is-live .hm-set__say--r { left: 57%; right: var(--g); }
+.is-live .hm-set__beat:not([data-film]) > .hm-set__say--r { left: 60%; }
+.is-live .hm-set__say--l { left: calc(max(0px, (100% - var(--max-w)) / 2) + var(--g)); width: 27%; }
+.is-live .hm-set__say--w { left: 51%; right: var(--g); }
+.is-live .hm-set__say--mid { left: calc(max(0px, (100% - var(--max-w)) / 2) + var(--g)); top: 24vh; width: 36%; }
+.is-live .hm-set__say--midr { left: 50%; right: var(--g); top: 24vh; }
+.is-live .hm-set__beat--photo .hm-set__h { font-size: clamp(48px, min(5.6vw, 11vh), 116px); }
+
+/* where you are, and the way out */
+.hm-set__bar { pointer-events: none; position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 96px calc(max(0px, (100% - var(--max-w)) / 2) + var(--g)) 18px; background: linear-gradient(to top, rgba(0, 0, 0, .88) 12%, rgba(0, 0, 0, .6) 48%, transparent); }
+.hm-set__tabs { display: flex; gap: 4px 26px; }
+.hm-set__tab { min-height: 44px; padding: 0; font: 600 16px/1 var(--body); color: var(--soft-on-ink); border: 0; background: none; cursor: pointer; box-shadow: inset 0 0 0 transparent; text-underline-offset: 8px; transition: color .2s ease; }
+.hm-set__tab[aria-current="true"] { color: var(--paper); text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; }
+@media (hover: hover) and (pointer: fine) { .hm-set__tab:hover { color: var(--paper); } }
+.hm-set__bar .hm-link { color: var(--paper); }
+.hm-set__bar :is(a, button) { pointer-events: auto; }
+
+/* ---------- 01 · the websites on one real-light laptop ---------- */
+.hm-lap__stage { position: relative; aspect-ratio: 1380 / 1080; }
+.hm-lap__frame { position: absolute; inset: 0; width: 100%; height: 100% !important; pointer-events: none; }
+.hm-lap__screen { position: absolute; left: 0; top: 0; width: 960px; height: 623px; transform-origin: 0 0; overflow: hidden; background: #fff; visibility: hidden; }
+.hm-lap.is-set .hm-lap__screen { visibility: visible; }
+.hm-lap__url { display: block; height: 23px; padding: 0 14px; font: 500 12px/23px var(--body); color: #464440; background: #f0eee9; }
+.hm-lap__view { position: absolute; left: 0; right: 0; top: 23px; height: 600px; overflow: hidden; }
+/* the MacBook opens once, on the page: pre-rendered lid frames on a canvas over the open one */
+.hm-lap__lid { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; visibility: hidden; }
+.hm-lap__base { position: absolute; left: 50%; top: 88%; width: 1px; height: 1px; pointer-events: none; }
+.hm-lap__frame, .hm-lap__screen { transition: opacity .3s ease; }
+.hm-lap.is-shut :is(.hm-lap__frame, .hm-lap__screen) { opacity: 0; }
+.hm-lap.is-shut .hm-lap__hit { display: none; }
+.hm-lap.is-shut .hm-lap__lid { visibility: visible; }
+.hm-lap__lid.is-out { visibility: visible; opacity: 0; transition: opacity .3s ease; }
+.hm .hm-lap__screen img { position: absolute; left: 0; top: 0; width: 100%; height: auto; opacity: 0; transition: opacity .45s ease, transform var(--dur, .9s) var(--ease-io); }
+.hm .hm-lap__screen img.is-on { opacity: 1; }
+.hm-lap__hit { position: absolute; z-index: 2; border-radius: 8px; }
+.hm-lap__bar { position: relative; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 20px; margin-top: -8px; }
+.hm-lap__cap b { display: block; font-family: var(--cond); font-weight: 800; font-size: clamp(24px, 1.9vw, 30px); line-height: 1; text-transform: uppercase; }
+.hm-lap__cap span { display: block; margin-top: 6px; font-size: 15px; color: var(--mute-on-paper); }
+.hm-lap__sites { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
+.hm-lap__site { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--hair-paper); background: none; color: var(--mute-on-paper); font: 600 15px/1 var(--body); cursor: pointer; transition: border-color .2s ease, color .2s ease, background-color .2s ease; }
+.hm-lap__site[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+@media (hover: hover) and (pointer: fine) { .hm-lap__site:not([aria-pressed="true"]):hover { border-color: var(--ink); color: var(--ink); } }
+@media (min-width: 1000px) { .hm-lap__stage { margin: 0 -3% 0 -9%; } }
+/* ---------- 05 · the apps on three real-light phones ---------- */
+.hm-phones { display: block; width: 100%; }
+@media (min-width: 1000px) { .hm-phones { width: 108%; margin-left: -4%; max-width: none; } }
+@media (prefers-reduced-motion: reduce) { .hm-lap__screen img { transition: none; } }
+/* the licence line the two borrowed 3D models ask for, under everything */
+.footer-bottom .hm-credit { flex-basis: 100%; font-weight: 400; letter-spacing: 0; text-transform: none; }
+.footer .hm-credit a { display: inline; padding: 0; font-size: inherit; text-decoration: underline; text-underline-offset: 2px; }

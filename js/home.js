@@ -93,20 +93,6 @@
     });
   }
 
-  /* ---------- screens that scroll inside their device frame ---------- */
-  // distance the tall screenshot can travel inside its screen
-  const travel = (img) => {
-    const screen = img.parentElement;
-    return Math.max(0, img.getBoundingClientRect().height - screen.getBoundingClientRect().height);
-  };
-  const scrollTo = (img, frac, ms) => {
-    if (!img || reduced) return;
-    const d = travel(img) * frac;
-    img.style.setProperty("--dur", `${ms}ms`);
-    img.style.setProperty("--y", `${-d}px`);
-  };
-  const scrollHome = (img) => { if (!img) return; img.style.setProperty("--dur", "900ms"); img.style.setProperty("--y", "0px"); };
-
   /* ---------- reels: muted, inline, on every screen; phones get the small file ---------- */
   const small = matchMedia("(max-width: 999px)");
   const canAuto = () => !saveData && !reduced;
@@ -522,113 +508,6 @@
         art.style.removeProperty("--rx"); art.style.removeProperty("--ry");
       });
     });
-  }
-
-  /* ---------- WEB CHAPTER · every site in an Apple-style gallery ----------
-     Each site scrolls down in the browser and on the phone together, then the next one slides in.
-     Hover holds it (and scrolls the whole site), a dot, a swipe or a click on the peeking site picks
-     one and pauses the autoplay; the button plays or pauses it. */
-  const gal = $("[data-gal]");
-  if (gal) {
-    const rail = $(".hm-gal__track", gal), slides = $$(".hm-gal__slide", gal), dots = $$(".hm-gal__dot", gal);
-    const playBtn = $("[data-gal-pause]", gal);
-    const PASS = 6800, BEAT = 1500;
-    const ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
-    const ICON_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
-    let cur = 0, playing = !reduced, acc = 0, t0 = performance.now(), ticking = false, programmatic = 0;
-    const holds = new Set(["offscreen"]);
-    const shots = (sl) => $$(".mu-scroll", sl);
-    const running = () => playing && !holds.size;
-    const pass = (sl) => { if (!reduced && !sl.dataset.still) shots(sl).forEach((im) => scrollTo(im, 0.6, PASS - 500)); };
-    const back = (sl) => shots(sl).forEach(scrollHome);
-    const elapsed = () => acc + (running() ? performance.now() - t0 : 0);
-    const restart = () => { acc = 0; t0 = performance.now(); back(slides[cur]); if (running()) setTimeout(() => running() && pass(slides[cur]), 450); };
-    const ui = () => {
-      gal.classList.toggle("is-paused", !playing);
-      playBtn.innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
-      playBtn.setAttribute("aria-label", playing ? "Pause the websites" : "Play the websites");
-    };
-    const stepX = () => (slides[1] ? slides[1].offsetLeft - slides[0].offsetLeft : rail.clientWidth);
-    function go(i, { user = false, scroll = true } = {}) {
-      i = (i + slides.length) % slides.length;
-      if (user && playing) { playing = false; ui(); }
-      if (i !== cur) back(slides[cur]);
-      cur = i;
-      slides.forEach((sl, k) => { sl.classList.toggle("is-on", k === i); $("a", sl).tabIndex = k === i ? 0 : -1; });
-      dots.forEach((d, k) => { d.style.setProperty("--p", "0"); d.tabIndex = k === i ? 0 : -1; k === i ? d.setAttribute("aria-current", "true") : d.removeAttribute("aria-current"); });
-      if (scroll) {
-        programmatic = performance.now();
-        const far = Math.abs(rail.scrollLeft - stepX() * i) > stepX() * 1.5;
-        if (far && !reduced) {
-          // from the last site back to the first: a short dip, not a rewind past every site
-          rail.classList.add("is-wrapping");
-          setTimeout(() => { programmatic = performance.now(); rail.scrollTo({ left: stepX() * i, behavior: "auto" }); rail.classList.remove("is-wrapping"); }, 300);
-        } else rail.scrollTo({ left: stepX() * i, behavior: reduced ? "auto" : "smooth" });
-      }
-      restart();
-      tick();
-    }
-    function tick() {
-      if (ticking) return;
-      ticking = true;
-      const f = () => {
-        const p = Math.min(1, elapsed() / (PASS + BEAT));
-        dots[cur].style.setProperty("--p", p.toFixed(4));
-        if (running() && p >= 1) { go(cur + 1); }
-        if (!holds.has("offscreen") && !document.hidden) requestAnimationFrame(f); else ticking = false;
-      };
-      requestAnimationFrame(f);
-    }
-    const hold = (why) => { if (holds.has(why)) return; acc = elapsed(); holds.add(why); };
-    const release = (why) => {
-      if (!holds.delete(why)) return;
-      t0 = performance.now();
-      if (!holds.size) { if (why === "offscreen" && acc === 0) restart(); tick(); }
-    };
-    dots.forEach((d, k) => d.addEventListener("click", () => { go(k, { user: true }); track_("dot", k); }));
-    $(".hm-gal__dots", gal).addEventListener("keydown", (e) => {
-      const k = { ArrowRight: cur + 1, ArrowLeft: cur - 1, Home: 0, End: slides.length - 1 }[e.key];
-      if (k === undefined) return;
-      e.preventDefault(); go(k, { user: true }); dots[cur].focus();
-    });
-    const track_ = (how, k) => track("home_site", { site: slides[k].dataset.site, how });
-    playBtn.addEventListener("click", () => { playing = !playing; ui(); if (playing) { restart(); tick(); } else { acc = elapsed(); back(slides[cur]); } });
-    // the peeking site: a click brings it in instead of leaving the page
-    slides.forEach((sl, k) => sl.addEventListener("click", (e) => { if (k !== cur) { e.preventDefault(); go(k, { user: true }); track_("peek", k); } }));
-    // a swipe or trackpad scroll settles on a site: that becomes the current one
-    let settleT = 0;
-    rail.addEventListener("scroll", () => {
-      clearTimeout(settleT);
-      settleT = setTimeout(() => {
-        if (performance.now() - programmatic < 900) return;
-        const k = Math.round(rail.scrollLeft / stepX());
-        if (k !== cur) { go(k, { user: true, scroll: false }); track_("swipe", k); }
-      }, 140);
-    }, { passive: true });
-    // hover: hold the autoplay; over the browser, scroll the whole site (phone too)
-    if (fine) {
-      gal.addEventListener("pointerenter", () => hold("hover"));
-      gal.addEventListener("pointerleave", () => { release("hover"); });
-      slides.forEach((sl, k) => {
-        const link = $(".hm-sites__browser", sl);
-        link.addEventListener("pointerenter", () => {
-          if (k !== cur || sl.dataset.still) return;
-          const d = travel($(".mu-scroll", link));
-          shots(sl).forEach((im) => scrollTo(im, 1, Math.min(14000, Math.max(2600, d * 2.4))));
-        });
-        link.addEventListener("pointerleave", () => {
-          back(sl);
-          // the timer picks up where it was, and so does the site's slow pass
-          if (k === cur && !sl.dataset.still) setTimeout(() => { if (running()) shots(sl).forEach((im) => scrollTo(im, 0.6, Math.max(800, PASS - acc))); }, 950);
-        });
-      });
-    }
-    gal.addEventListener("focusin", (e) => { if (e.target.matches(":focus-visible")) hold("focus"); });
-    gal.addEventListener("focusout", (e) => { if (!gal.contains(e.relatedTarget)) release("focus"); });
-    new IntersectionObserver(([e]) => (e.isIntersecting ? release("offscreen") : hold("offscreen")), { threshold: 0.35 }).observe(gal);
-    document.addEventListener("visibilitychange", () => (document.hidden ? hold("tabhidden") : release("tabhidden")));
-    gal.closest(".hm-ch")?.addEventListener("hm-cover", (e) => (e.detail ? hold("covered") : release("covered")));
-    ui();
   }
 
   /* ---------- VIDEO CHAPTER · the reel and the phone play while on screen, on every device ---------- */

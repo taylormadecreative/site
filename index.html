@@ -33,7 +33,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&amp;family=Unbounded:wght@900&amp;display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/img/films/reel-1280.webp" imagesrcset="assets/img/films/reel-640.webp 640w, assets/img/films/reel-1280.webp 1280w, assets/img/films/reel-1920.webp 1920w" imagesizes="(min-width: 1000px) 62vw, 100vw" fetchpriority="high">
   <link rel="stylesheet" href="css/site.css?v=20261016">
-  <link rel="stylesheet" href="css/home.css?v=20261117a">
+  <link rel="stylesheet" href="css/home.css?v=20261211a">
+  <link rel="stylesheet" href="css/set.css?v=20261211a">
 
   <!-- GA4, not sent from automated/test browsers, from any host but the live site, or from a
        device that opened any page with ?notrack=1 once (?notrack=0 counts it again). -->
@@ -839,21 +840,6 @@
   <a class="skip" href="#main">Skip to content</a>
   <div class="hm-progress" aria-hidden="true"><span></span></div>
 
-  <!-- shared device masks (Magic UI Safari + iPhone ports reference these once) -->
-  <svg class="mu-defs" width="0" height="0" aria-hidden="true" focusable="false">
-    <defs>
-      <symbol id="mu-phone" viewBox="0 0 433 882">
-        <path style="fill:var(--ph-edge)" fill-rule="evenodd" d="M2 73C2 32.6832 34.6832 0 75 0H357C397.317 0 430 32.6832 430 73V809C430 849.317 397.317 882 357 882H75C34.6832 882 2 849.317 2 809V73ZM77 19.25H355A55.75 55.75 0 0 1 410.75 75V807A55.75 55.75 0 0 1 355 862.75H77A55.75 55.75 0 0 1 21.25 807V75A55.75 55.75 0 0 1 77 19.25Z"/>
-        <path style="fill:var(--ph-edge)" d="M0 171C0 170.448 0.447715 170 1 170H3V204H1C0.447715 204 0 203.552 0 203V171Z"/>
-        <path style="fill:var(--ph-edge)" d="M1 234C1 233.448 1.44772 233 2 233H3.5V300H2C1.44772 300 1 299.552 1 299V234Z"/>
-        <path style="fill:var(--ph-edge)" d="M1 319C1 318.448 1.44772 318 2 318H3.5V385H2C1.44772 385 1 384.552 1 384V319Z"/>
-        <path style="fill:var(--ph-edge)" d="M430 279H432C432.552 279 433 279.448 433 280V384C433 384.552 432.552 385 432 385H430V279Z"/>
-        <path style="fill:var(--ph-bezel)" fill-rule="evenodd" d="M6 74C6 35.3401 37.3401 4 76 4H356C394.66 4 426 35.3401 426 74V808C426 846.66 394.66 878 356 878H76C37.3401 878 6 846.66 6 808V74ZM77 19.25H355A55.75 55.75 0 0 1 410.75 75V807A55.75 55.75 0 0 1 355 862.75H77A55.75 55.75 0 0 1 21.25 807V75A55.75 55.75 0 0 1 77 19.25Z"/>
-        <path style="fill:var(--ph-island)" d="M154 48.5C154 38.2827 162.283 30 172.5 30H259.5C269.717 30 278 38.2827 278 48.5C278 58.7173 269.717 67 259.5 67H172.5C162.283 67 154 58.7173 154 48.5Z"/>
-      </symbol>
-    </defs>
-  </svg>
-
   <!-- nav (same bar as every page; the CTA opens a project inquiry) -->
   <nav class="nav" aria-label="Main">
     <a class="nav-logo" href="./" aria-current="page">TAYLORMADE<span class="slash">/</span>CREATIVE<span class="tag">DFW</span></a>
@@ -1067,6 +1053,48 @@
 
 
 
+    <!-- ============ THE SET · one table, scrubbed by scroll (css/set.css, js/set.js; frames from Blender) ============ -->
+    <section class="hm-set" id="set" aria-labelledby="set-h">
+      <div class="hm-set__stage">
+        <div class="hm-set__box" aria-hidden="true"><canvas></canvas><div class="hm-set__photo"><img data-src="assets/film/set/photo.webp" alt=""></div></div>
+        <div class="hm-set__flash" aria-hidden="true"></div>
+        <div class="hm-set__beat">
+          <img class="hm-set__still" data-src="assets/film/set/set-1600.webp?v=2" alt="" decoding="async">
+          <div class="hm-set__say hm-set__say--r"><h2 class="hm-set__h" id="set-h">Stop managing four vendors.</h2><p class="hm-set__p">Commercials, photography, websites and apps. Hire us for one or all four.</p></div>
+        </div>
+        <div class="hm-set__beat" data-film>
+          <div class="hm-set__say hm-set__say--r"><p class="hm-set__k">Video</p><h3 class="hm-set__h">Show buyers what your product does.</h3><p class="hm-set__p">SkinPlus by Oroyo</p></div>
+        </div>
+        <div class="hm-set__beat hm-set__beat--photo">
+          <img class="hm-set__still" data-src="assets/film/set/photo.webp" alt="" decoding="async">
+          <div class="hm-set__say hm-set__say--l"><p class="hm-set__k">Photography</p><h3 class="hm-set__h">Make the product worth picking up.</h3><p class="hm-set__p">SkinPlus by Oroyo. The real campaign photo.</p></div>
+        </div>
+        <div class="hm-set__beat" data-film>
+          <div class="hm-set__say hm-set__say--mid"><p class="hm-set__k">Websites</p><h3 class="hm-set__h">Turn a search into a phone call.</h3><p class="hm-set__p">Chariot Exteriors</p></div>
+        </div>
+        <div class="hm-set__beat" data-film>
+          <div class="hm-set__say hm-set__say--midr"><p class="hm-set__k">Apps</p><h3 class="hm-set__h">Give customers a reason to come back.</h3><p class="hm-set__p">Run It UP! Dallas</p></div>
+        </div>
+        <div class="hm-set__beat">
+          <img class="hm-set__still" data-src="assets/film/set/wide-1600.webp?v=2" alt="" decoding="async">
+          <div class="hm-set__say hm-set__say--w"><h3 class="hm-set__h">Separate projects. One studio.</h3><p class="hm-set__p">Set: SkinPlus by Oroyo. Laptop: Chariot Exteriors. Phone: Run It UP! Dallas.</p><div class="hm-acts"><a class="hm-btn hm-btn--gold" href="start/">Start a project</a></div></div>
+        </div>
+        <div class="hm-set__bar">
+          <div class="hm-set__tabs" role="group" aria-label="Jump to a service">
+            <button type="button" class="hm-set__tab" data-beat="1">Video</button>
+            <button type="button" class="hm-set__tab" data-beat="2">Photography</button>
+            <button type="button" class="hm-set__tab" data-beat="3">Websites</button>
+            <button type="button" class="hm-set__tab" data-beat="4">Apps</button>
+          </div>
+          <a class="hm-link" href="#ch-web">Skip to the work</a>
+        </div>
+      </div>
+    </section>
+    <script>
+    /* same test as js/set.js, run inline so the section has its real height before anything lands on a # link */
+    (function () { if (window.matchMedia && matchMedia("(min-width: 1000px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)").matches && !(navigator.connection && navigator.connection.saveData) && window.createImageBitmap) document.getElementById("set").classList.add("is-live"); })();
+    </script>
+
     <!-- ============ THE CHAPTERS · web, video, AI video, photo, app, corporate as stacked cards (GSAP card stacking) ============ -->
     <div id="work" class="hm-anchor" aria-hidden="true"></div>
     <section class="hm-deck" id="services" aria-label="Services">
@@ -1090,118 +1118,33 @@
             </div>
           </div>
           <div class="hm-ch__media">
-            <div class="hm-gal" data-gal role="region" aria-roledescription="carousel" aria-label="Websites designed and built by Taylormade Creative">
-              <div class="hm-gal__track">
-                <figure class="hm-gal__slide is-on" data-site="chariot" role="group" aria-roledescription="slide" aria-label="1 of 5: Chariot Exteriors">
-                  <div class="hm-sites__stage">
-                    <a class="mu-safari mu-safari--light hm-sites__browser" href="https://chariotexteriors.com/" target="_blank" rel="noopener" aria-label="Visit chariotexteriors.com (opens in a new tab)">
-                      <span class="mu-safari__screen"><img class="mu-scroll" src="assets/img/home/web-chariot.webp" srcset="assets/img/home/web-chariot-720.webp 720w, assets/img/home/web-chariot.webp 1200w" sizes="(min-width: 1000px) 48vw, 80vw" loading="lazy" decoding="async" width="1200" height="4500" alt="Chariot Exteriors website, full homepage"></span>
-                      <svg class="mu-safari__chrome" viewBox="0 0 1203 753" aria-hidden="true" focusable="false">
-                        <path class="f-edge" d="M0 12C0 5.37258 5.37258 0 12 0H1190C1196.63 0 1202 5.37258 1202 12V52H0V12Z"/>
-                        <path class="f-bar" d="M1.06738 12C1.06738 5.92487 5.99225 1 12.0674 1H1189.93C1196.01 1 1200.93 5.92487 1200.93 12V51H1.06738V12Z"/>
-                        <circle class="f-dot" cx="27" cy="25" r="6"/><circle class="f-dot" cx="47" cy="25" r="6"/><circle class="f-dot" cx="67" cy="25" r="6"/>
-                        <path class="f-pill" d="M286 17C286 13.6863 288.686 11 292 11H946C949.314 11 952 13.6863 952 17V35C952 38.3137 949.314 41 946 41H292C288.686 41 286 38.3137 286 35V17Z"/>
-                        <text class="f-url" x="619" y="31" text-anchor="middle">chariotexteriors.com</text>
-                        <path class="f-line" d="M.5 52V741C.5 747.351 5.649 752.5 12 752.5H1190C1196.35 752.5 1201.5 747.351 1201.5 741V52"/>
-                      </svg>
-                    </a>
-                    <div class="mu-iphone hm-sites__phone" aria-hidden="true">
-                      <div class="mu-iphone__screen"><img class="mu-scroll" src="assets/img/home/web-chariot-m.webp" width="420" height="2399" alt="" loading="lazy" decoding="async"></div>
-                      <svg class="mu-iphone__frame" viewBox="0 0 433 882" aria-hidden="true" focusable="false"><use href="#mu-phone"/></svg>
-                    </div>
+            <div class="hm-lap" data-lap data-quad='[[0.22045, 0.08816], [0.91732, 0.11839], [0.892, 0.70974], [0.1932, 0.67226]]' role="region" aria-label="Websites designed and built by Taylormade Creative">
+              <div class="hm-lap__stage">
+                <div class="hm-lap__screen">
+                  <span class="hm-lap__url" aria-hidden="true">chariotexteriors.com</span>
+                  <div class="hm-lap__view">
+                  <img class="is-on" data-src="assets/img/home/web-chariot.webp" width="1200" height="4500" alt="Chariot Exteriors website" decoding="async">
+                  <img class="" data-src="assets/img/home/web-tabitha.webp" width="1200" height="750" alt="Tabitha Brown website" decoding="async">
+                  <img class="" data-src="assets/img/home/web-jenel.webp" width="1200" height="4500" alt="Jenel Studios website" decoding="async">
+                  <img class="" data-src="assets/img/home/web-academy.webp" width="1200" height="4500" alt="Taylormade Academy website" decoding="async">
+                  <img class="" data-src="assets/img/home/web-bb.webp" width="1200" height="4500" alt="Breakfast Brothers website" decoding="async">
                   </div>
-                  <figcaption class="hm-gal__cap"><b>Chariot Exteriors</b><span>Home exterior company, Dallas–Fort Worth</span></figcaption>
-                </figure>
-                <figure class="hm-gal__slide" data-site="tabitha" data-still="1" role="group" aria-roledescription="slide" aria-label="2 of 5: Tabitha Brown">
-                  <div class="hm-sites__stage">
-                    <a class="mu-safari mu-safari--light hm-sites__browser" href="https://tabithabrown.com/" target="_blank" rel="noopener" aria-label="Visit tabithabrown.com (opens in a new tab)" tabindex="-1">
-                      <span class="mu-safari__screen"><img class="mu-scroll" src="assets/img/home/web-tabitha.webp" srcset="assets/img/home/web-tabitha-720.webp 720w, assets/img/home/web-tabitha.webp 1200w" sizes="(min-width: 1000px) 48vw, 80vw" loading="lazy" decoding="async" width="1200" height="750" alt="Tabitha Brown website, full homepage"></span>
-                      <svg class="mu-safari__chrome" viewBox="0 0 1203 753" aria-hidden="true" focusable="false">
-                        <path class="f-edge" d="M0 12C0 5.37258 5.37258 0 12 0H1190C1196.63 0 1202 5.37258 1202 12V52H0V12Z"/>
-                        <path class="f-bar" d="M1.06738 12C1.06738 5.92487 5.99225 1 12.0674 1H1189.93C1196.01 1 1200.93 5.92487 1200.93 12V51H1.06738V12Z"/>
-                        <circle class="f-dot" cx="27" cy="25" r="6"/><circle class="f-dot" cx="47" cy="25" r="6"/><circle class="f-dot" cx="67" cy="25" r="6"/>
-                        <path class="f-pill" d="M286 17C286 13.6863 288.686 11 292 11H946C949.314 11 952 13.6863 952 17V35C952 38.3137 949.314 41 946 41H292C288.686 41 286 38.3137 286 35V17Z"/>
-                        <text class="f-url" x="619" y="31" text-anchor="middle">tabithabrown.com</text>
-                        <path class="f-line" d="M.5 52V741C.5 747.351 5.649 752.5 12 752.5H1190C1196.35 752.5 1201.5 747.351 1201.5 741V52"/>
-                      </svg>
-                    </a>
-                    <div class="mu-iphone hm-sites__phone" aria-hidden="true">
-                      <div class="mu-iphone__screen"><img class="mu-scroll" src="assets/img/home/web-tabitha-m.webp" width="420" height="1225" alt="" loading="lazy" decoding="async"></div>
-                      <svg class="mu-iphone__frame" viewBox="0 0 433 882" aria-hidden="true" focusable="false"><use href="#mu-phone"/></svg>
-                    </div>
-                  </div>
-                  <figcaption class="hm-gal__cap"><b>Tabitha Brown</b><span>Brand hub at tabithabrown.com</span></figcaption>
-                </figure>
-                <figure class="hm-gal__slide" data-site="jenel" role="group" aria-roledescription="slide" aria-label="3 of 5: Jenel Studios">
-                  <div class="hm-sites__stage">
-                    <a class="mu-safari mu-safari--light hm-sites__browser" href="https://jenelstudios.com/" target="_blank" rel="noopener" aria-label="Visit jenelstudios.com (opens in a new tab)" tabindex="-1">
-                      <span class="mu-safari__screen"><img class="mu-scroll" src="assets/img/home/web-jenel.webp" srcset="assets/img/home/web-jenel-720.webp 720w, assets/img/home/web-jenel.webp 1200w" sizes="(min-width: 1000px) 48vw, 80vw" loading="lazy" decoding="async" width="1200" height="4500" alt="Jenel Studios website, full homepage"></span>
-                      <svg class="mu-safari__chrome" viewBox="0 0 1203 753" aria-hidden="true" focusable="false">
-                        <path class="f-edge" d="M0 12C0 5.37258 5.37258 0 12 0H1190C1196.63 0 1202 5.37258 1202 12V52H0V12Z"/>
-                        <path class="f-bar" d="M1.06738 12C1.06738 5.92487 5.99225 1 12.0674 1H1189.93C1196.01 1 1200.93 5.92487 1200.93 12V51H1.06738V12Z"/>
-                        <circle class="f-dot" cx="27" cy="25" r="6"/><circle class="f-dot" cx="47" cy="25" r="6"/><circle class="f-dot" cx="67" cy="25" r="6"/>
-                        <path class="f-pill" d="M286 17C286 13.6863 288.686 11 292 11H946C949.314 11 952 13.6863 952 17V35C952 38.3137 949.314 41 946 41H292C288.686 41 286 38.3137 286 35V17Z"/>
-                        <text class="f-url" x="619" y="31" text-anchor="middle">jenelstudios.com</text>
-                        <path class="f-line" d="M.5 52V741C.5 747.351 5.649 752.5 12 752.5H1190C1196.35 752.5 1201.5 747.351 1201.5 741V52"/>
-                      </svg>
-                    </a>
-                    <div class="mu-iphone hm-sites__phone" aria-hidden="true">
-                      <div class="mu-iphone__screen"><img class="mu-scroll" src="assets/img/home/web-jenel-m.webp" width="420" height="2399" alt="" loading="lazy" decoding="async"></div>
-                      <svg class="mu-iphone__frame" viewBox="0 0 433 882" aria-hidden="true" focusable="false"><use href="#mu-phone"/></svg>
-                    </div>
-                  </div>
-                  <figcaption class="hm-gal__cap"><b>Jenel Studios</b><span>Studio rental with live booking and payments (our own)</span></figcaption>
-                </figure>
-                <figure class="hm-gal__slide" data-site="academy" role="group" aria-roledescription="slide" aria-label="4 of 5: Taylormade Academy">
-                  <div class="hm-sites__stage">
-                    <a class="mu-safari mu-safari--light hm-sites__browser" href="https://taylormadeacademy.com/" target="_blank" rel="noopener" aria-label="Visit taylormadeacademy.com (opens in a new tab)" tabindex="-1">
-                      <span class="mu-safari__screen"><img class="mu-scroll" src="assets/img/home/web-academy.webp" srcset="assets/img/home/web-academy-720.webp 720w, assets/img/home/web-academy.webp 1200w" sizes="(min-width: 1000px) 48vw, 80vw" loading="lazy" decoding="async" width="1200" height="4500" alt="Taylormade Academy website, full homepage"></span>
-                      <svg class="mu-safari__chrome" viewBox="0 0 1203 753" aria-hidden="true" focusable="false">
-                        <path class="f-edge" d="M0 12C0 5.37258 5.37258 0 12 0H1190C1196.63 0 1202 5.37258 1202 12V52H0V12Z"/>
-                        <path class="f-bar" d="M1.06738 12C1.06738 5.92487 5.99225 1 12.0674 1H1189.93C1196.01 1 1200.93 5.92487 1200.93 12V51H1.06738V12Z"/>
-                        <circle class="f-dot" cx="27" cy="25" r="6"/><circle class="f-dot" cx="47" cy="25" r="6"/><circle class="f-dot" cx="67" cy="25" r="6"/>
-                        <path class="f-pill" d="M286 17C286 13.6863 288.686 11 292 11H946C949.314 11 952 13.6863 952 17V35C952 38.3137 949.314 41 946 41H292C288.686 41 286 38.3137 286 35V17Z"/>
-                        <text class="f-url" x="619" y="31" text-anchor="middle">taylormadeacademy.com</text>
-                        <path class="f-line" d="M.5 52V741C.5 747.351 5.649 752.5 12 752.5H1190C1196.35 752.5 1201.5 747.351 1201.5 741V52"/>
-                      </svg>
-                    </a>
-                    <div class="mu-iphone hm-sites__phone" aria-hidden="true">
-                      <div class="mu-iphone__screen"><img class="mu-scroll" src="assets/img/home/web-academy-m.webp" width="420" height="2399" alt="" loading="lazy" decoding="async"></div>
-                      <svg class="mu-iphone__frame" viewBox="0 0 433 882" aria-hidden="true" focusable="false"><use href="#mu-phone"/></svg>
-                    </div>
-                  </div>
-                  <figcaption class="hm-gal__cap"><b>Taylormade Academy</b><span>Online academy and community (our own)</span></figcaption>
-                </figure>
-                <figure class="hm-gal__slide" data-site="bb" role="group" aria-roledescription="slide" aria-label="5 of 5: Breakfast Brothers">
-                  <div class="hm-sites__stage">
-                    <a class="mu-safari mu-safari--light hm-sites__browser" href="https://taylormadecreative.github.io/breakfast-brothers/" target="_blank" rel="noopener" aria-label="Visit taylormadecreative.github.io/breakfast-brothers (opens in a new tab)" tabindex="-1">
-                      <span class="mu-safari__screen"><img class="mu-scroll" src="assets/img/home/web-bb.webp" srcset="assets/img/home/web-bb-720.webp 720w, assets/img/home/web-bb.webp 1200w" sizes="(min-width: 1000px) 48vw, 80vw" loading="lazy" decoding="async" width="1200" height="4500" alt="Breakfast Brothers website, full homepage"></span>
-                      <svg class="mu-safari__chrome" viewBox="0 0 1203 753" aria-hidden="true" focusable="false">
-                        <path class="f-edge" d="M0 12C0 5.37258 5.37258 0 12 0H1190C1196.63 0 1202 5.37258 1202 12V52H0V12Z"/>
-                        <path class="f-bar" d="M1.06738 12C1.06738 5.92487 5.99225 1 12.0674 1H1189.93C1196.01 1 1200.93 5.92487 1200.93 12V51H1.06738V12Z"/>
-                        <circle class="f-dot" cx="27" cy="25" r="6"/><circle class="f-dot" cx="47" cy="25" r="6"/><circle class="f-dot" cx="67" cy="25" r="6"/>
-                        <path class="f-pill" d="M286 17C286 13.6863 288.686 11 292 11H946C949.314 11 952 13.6863 952 17V35C952 38.3137 949.314 41 946 41H292C288.686 41 286 38.3137 286 35V17Z"/>
-                        <text class="f-url" x="619" y="31" text-anchor="middle">taylormadecreative.github.io/breakfast-brothers</text>
-                        <path class="f-line" d="M.5 52V741C.5 747.351 5.649 752.5 12 752.5H1190C1196.35 752.5 1201.5 747.351 1201.5 741V52"/>
-                      </svg>
-                    </a>
-                    <div class="mu-iphone hm-sites__phone" aria-hidden="true">
-                      <div class="mu-iphone__screen"><img class="mu-scroll" src="assets/img/home/web-bb-m.webp" width="420" height="2399" alt="" loading="lazy" decoding="async"></div>
-                      <svg class="mu-iphone__frame" viewBox="0 0 433 882" aria-hidden="true" focusable="false"><use href="#mu-phone"/></svg>
-                    </div>
-                  </div>
-                  <figcaption class="hm-gal__cap"><b>Breakfast Brothers</b><span>Restaurant website, studio concept</span></figcaption>
-                </figure>
-              </div>
-              <div class="hm-gal__ctrl">
-                <div class="hm-gal__dots" role="group" aria-label="Choose a website">
-                  <button type="button" class="hm-gal__dot" data-i="0" aria-label="Show Chariot Exteriors" aria-current="true"><i></i></button>
-                  <button type="button" class="hm-gal__dot" data-i="1" aria-label="Show Tabitha Brown" tabindex="-1"><i></i></button>
-                  <button type="button" class="hm-gal__dot" data-i="2" aria-label="Show Jenel Studios" tabindex="-1"><i></i></button>
-                  <button type="button" class="hm-gal__dot" data-i="3" aria-label="Show Taylormade Academy" tabindex="-1"><i></i></button>
-                  <button type="button" class="hm-gal__dot" data-i="4" aria-label="Show Breakfast Brothers" tabindex="-1"><i></i></button>
                 </div>
-                <button type="button" class="hm-gal__play" data-gal-pause aria-label="Pause the websites"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+                <img class="hm-lap__frame" src="assets/img/home/dev-laptop.webp?v=3" width="1380" height="1080" alt="" loading="lazy" decoding="async">
+                <canvas class="hm-lap__lid" width="1104" height="864" aria-hidden="true"></canvas>
+                <a class="hm-lap__hit" href="https://chariotexteriors.com/" target="_blank" rel="noopener" aria-label="Visit Chariot Exteriors (opens in a new tab)" tabindex="-1"></a>
+              </div>
+              <div class="hm-lap__bar">
+                <p class="hm-lap__cap"><b>Chariot Exteriors</b><span>Home exterior company, Dallas–Fort Worth</span></p>
+                <a class="hm-link" data-lap-visit href="https://chariotexteriors.com/" target="_blank" rel="noopener">Visit the site <span aria-hidden="true">↗</span></a>
+              </div>
+              <div class="hm-lap__sites" role="group" aria-label="Choose a website">
+                <button type="button" class="hm-lap__site" aria-pressed="true" data-url="https://chariotexteriors.com/" data-what="Home exterior company, Dallas–Fort Worth">Chariot Exteriors</button>
+                <button type="button" class="hm-lap__site" aria-pressed="false" data-url="https://tabithabrown.com/" data-what="Brand hub at tabithabrown.com" data-still="1">Tabitha Brown</button>
+                <button type="button" class="hm-lap__site" aria-pressed="false" data-url="https://jenelstudios.com/" data-what="Studio rental with live booking and payments (our own)">Jenel Studios</button>
+                <button type="button" class="hm-lap__site" aria-pressed="false" data-url="https://taylormadeacademy.com/" data-what="Online academy and community (our own)">Taylormade Academy</button>
+                <button type="button" class="hm-lap__site" aria-pressed="false" data-url="https://taylormadecreative.github.io/breakfast-brothers/" data-what="Restaurant website, studio concept">Breakfast Brothers</button>
+                <button type="button" class="hm-gal__play" data-lap-pause aria-label="Pause the websites"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"></svg></button>
               </div>
             </div>
           </div>
@@ -1406,11 +1349,7 @@
             </div>
           </div>
           <div class="hm-ch__media">
-            <div class="hm-fan">
-              <div class="mu-iphone"><div class="mu-iphone__screen"><img src="assets/img/home/app-riu-3.webp" loading="lazy" decoding="async" width="600" height="1298" alt="Run It UP! Dallas app home: next run countdown and check-in"></div><svg class="mu-iphone__frame" viewBox="0 0 433 882" aria-hidden="true" focusable="false"><use href="#mu-phone"/></svg></div>
-              <div class="mu-iphone"><div class="mu-iphone__screen"><img src="assets/img/home/app-cam-2.webp" loading="lazy" decoding="async" width="600" height="1303" alt="Taylormade Camera app: pro controls for ISO, shutter, white balance and focus"></div><svg class="mu-iphone__frame" viewBox="0 0 433 882" aria-hidden="true" focusable="false"><use href="#mu-phone"/></svg></div>
-              <div class="mu-iphone"><div class="mu-iphone__screen"><img src="assets/img/home/app-riu-1.webp" loading="lazy" decoding="async" width="600" height="1298" alt="Run It UP! Dallas app welcome screen with runners in neon"></div><svg class="mu-iphone__frame" viewBox="0 0 433 882" aria-hidden="true" focusable="false"><use href="#mu-phone"/></svg></div>
-            </div>
+            <img class="hm-phones" src="assets/img/home/dev-phones.webp?v=2" srcset="assets/img/home/dev-phones-720.webp?v=2 760w, assets/img/home/dev-phones.webp?v=2 1520w" sizes="(min-width: 1000px) 55vw, 94vw" width="1520" height="1000" loading="lazy" decoding="async" alt="The Run It UP! Dallas app on an iPhone, Taylormade Podcast recording a show on a MacBook, and the Taylormade Camera editor on an iPhone">
           </div>
         </div>
       </article>
@@ -1712,6 +1651,7 @@
       <div class="footer-bottom">
         <span>© <span id="year">2026</span> Taylormade Creative · Dallas, TX</span>
         <span>Directed, designed and built in-house</span>
+        <span class="hm-credit">3D film: <a href="https://sketchfab.com/3d-models/tripod-final-7018a6ab87024f1d90b58b0cbb6bb39e" target="_blank" rel="noopener">Tripod Final</a> by Sasi.Datla and <a href="https://sketchfab.com/3d-models/large-studio-light-0d6070cdff2346aa8e7b7279f5c75d1a" target="_blank" rel="noopener">Large Studio Light</a> by AleixoAlonso, both adapted, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">CC BY 4.0</a></span>
       </div>
     </div>
   </footer>
@@ -1740,7 +1680,8 @@
 
   <script src="js/config.js" defer></script>
   <script src="js/site.js?v=20261117a" defer></script>
-  <script src="js/home.js?v=20261110a" defer></script>
+  <script src="js/home.js?v=20261211a" defer></script>
+  <script src="js/set.js?v=20261211a" defer></script>
   <script src="js/found-via.js?v=20261105" defer></script>
 </body>
 </html>

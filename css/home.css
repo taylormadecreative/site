@@ -445,42 +445,11 @@ html:not(.js) .mq__g { animation: none; flex-wrap: wrap; }
 .hm-sites__phone .mu-iphone__screen img { transition: transform var(--dur, .9s) var(--ease-io), opacity .25s ease; }
 .hm-sites.is-swapping .hm-sites__phone .mu-iphone__screen img { opacity: 0; }
 
-/* web: every site in an Apple-style gallery. One at a time, the next one peeking in from the right;
-   each scrolls down in the browser and on the phone together, then the next slides in */
-.hm-gal { position: relative; }
-.hm-gal__track {
-  display: flex; gap: 24px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
-  padding: 12px 0 34px 24px; margin: -12px 0 -34px -24px; scroll-padding-left: 24px;   /* room for the browser's shadow inside the scroller */
-}
-.hm-gal__track::-webkit-scrollbar { display: none; }
-.hm-gal__slide { flex: 0 0 86%; min-width: 0; margin: 0; scroll-snap-align: start; opacity: .34; transition: opacity .7s ease; }
-.hm-gal__slide.is-on { opacity: 1; }
-.hm-gal__track.is-wrapping { opacity: 0; transition: opacity .28s ease; }
-.hm-gal__track { transition: opacity .38s ease; }
-.hm-gal__slide:not(.is-on) { cursor: pointer; }
-.hm-gal__cap { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; margin-top: 16px; }
-.hm-gal__cap b { font-family: var(--cond); font-weight: 800; font-size: clamp(24px, 1.9vw, 30px); line-height: 1; text-transform: uppercase; letter-spacing: .005em; color: var(--ink); }
-.hm-gal__cap span { font-size: 14.5px; color: var(--mute-on-paper); }
-/* the controls: dots in a soft pill (the current one stretches and fills as its site plays), play/pause beside */
-.hm-gal__ctrl { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 22px; }
-.hm-gal__dots { display: flex; align-items: center; height: 44px; padding: 0 8px; border-radius: 999px; background: rgba(8, 8, 10, .06); }
-.hm-gal__dot { display: grid; place-items: center; width: 22px; height: 44px; transition: width .5s var(--ease-out); -webkit-tap-highlight-color: transparent; }
-.hm-gal__dot i { position: relative; display: block; width: 8px; height: 8px; border-radius: 999px; overflow: hidden; background: rgba(8, 8, 10, .32); transition: width .5s var(--ease-out), background-color .2s ease; }
-.hm-gal__dot[aria-current="true"] { width: 52px; }
-.hm-gal__dot[aria-current="true"] i { width: 38px; background: rgba(8, 8, 10, .16); }
-.hm-gal__dot i::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--ink); transform-origin: 0 50%; transform: scaleX(0); }
-.hm-gal__dot[aria-current="true"] i::after { transform: scaleX(var(--p, 0)); }
-.hm-gal.is-paused .hm-gal__dot[aria-current="true"] i::after { transform: scaleX(1); }
-@media (hover: hover) and (pointer: fine) { .hm-gal__dot:not([aria-current]):hover i { background: rgba(8, 8, 10, .6); } }
-.hm-gal__dot:focus-visible { outline: none; }
-.hm-gal__dot:focus-visible i { outline: 2px solid var(--ink); outline-offset: 3px; }
+/* web: the pause button beside the websites */
 .hm-gal__play { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgba(8, 8, 10, .06); color: var(--ink); transition: background-color .2s ease, transform .16s var(--ease-out); }
 .hm-gal__play svg { width: 15px; height: 15px; fill: currentColor; }
 .hm-gal__play:active { transform: scale(.94); }
 @media (hover: hover) and (pointer: fine) { .hm-gal__play:hover { background: rgba(8, 8, 10, .12); } }
-/* the row runs to the card's edge, so the next site visibly peeks in */
-.hm-gal__track { margin-right: calc(-1 * var(--g)); padding-right: var(--g); }
-@media (max-width: 699px) { .hm-gal__slide { flex-basis: 86%; } .hm-gal__track { gap: 14px; } }
 .hm-sites__browser .mu-safari__screen img { transition: transform var(--dur, .9s) var(--ease-io), opacity .25s ease; }
 .hm-sites__browser.is-swapping .mu-safari__screen img { opacity: 0; }
 .hm-sites__note { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; color: var(--mute-on-paper); }
@@ -856,7 +825,6 @@ html.hm-locked { overflow: hidden; }
   .mq [data-dup] { display: none; }
   .hm-mq-toggle { display: none; }
   .hm-corp__g { animation: none; }
-  .hm-gal__slide, .hm-gal__dot, .hm-gal__dot i { transition: none; }
   .mu-scroll { transition: none; }
   .hm-rv__slide { transition: opacity .2s ease; transform: none; filter: none; }
   .hm-bb__slide, .hm-bb__slide video { transition: opacity .2s ease; }
