@@ -1,99 +1,211 @@
-/* THE SET (scroll film) + the laptop in 01. No library. */
+/* Taylormade Creative | Blue Hour and the chapter 01 laptop */
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const track = (n, p) => { try { window.gtag?.("event", n, p); } catch (_) {} };
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
-  /* ---------- the film ---------- */
   const set = $(".hm-set");
-  if (set) {
-    const BASE = "assets/film/set/f_", V = "?v=2", LAST = 130, W = 1920, H = 1080;
-    // [scroll 0..1, frame]: flat stretches are the holds where a line is read
-    const MAP = [[0, 0], [.05, 0], [.14, 22], [.25, 22], [.35, 42.4], [.36, 43], [.42, 53], [.575, 53], [.66, 82], [.74, 82], [.79, 102], [.87, 102], [.95, 130], [1, 130]];
-    const PHOTO = [.43, .555];
-    const BEATS = [[-1, .075], [.135, .275], [.445, .55], [.65, .75], [.785, .88], [.935, 2]];
-    const cv = $("canvas", set), cx = cv.getContext("2d", { alpha: false }), shot = $(".hm-set__photo", set), flash = $(".hm-set__flash", set);
+  if (set && set.dataset.query && window.IntersectionObserver && window.createImageBitmap && location.protocol !== "file:") {
+    const root = "assets/film/blue-hour/";
+    const mq = matchMedia(set.dataset.query), narrow = matchMedia("(max-width: 959px)");
+    const box = $(".hm-set__box", set), canvas = $("canvas", box);
+    const ctx = canvas.getContext("2d", {alpha:false});
     const beats = $$(".hm-set__beat", set), tabs = $$(".hm-set__tab", set);
-    const mq = matchMedia("(min-width: 1000px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)");
-    const blobs = new Array(LAST + 1), bmp = new Map(), busy = new Set();
-    let live = false, cur = 0, target = 0, raf = 0, drawn = -1, loading = false, dirty = false, wasPhoto = false, lastFlash = 0, beat = -1;
-    const span = () => set.offsetHeight - innerHeight;
-    const read = () => clamp(-set.getBoundingClientRect().top / Math.max(1, span()));
-    const frameAt = (p) => { for (let i = 1; i < MAP.length; i++) if (p <= MAP[i][0]) { const [a, x] = MAP[i - 1], [b, y] = MAP[i]; return x + (y - x) * (b > a ? (p - a) / (b - a) : 1); } return LAST; };
-    function draw(want) {
-      let best = -1;
-      for (const k of bmp.keys()) if (best < 0 || Math.abs(k - want) < Math.abs(best - want)) best = k;
-      if (best < 0 || best === drawn) return;
-      cx.drawImage(bmp.get(best), 0, 0, W, H); drawn = best;
-    }
-    // keep 18 decoded frames around the playhead, never the whole film (Safari memory)
-    function feed(want) {
-      for (let d = 0; d <= 9; d++) for (const k of d ? [want + d, want - d] : [want]) {
-        if (k < 0 || k > LAST || !blobs[k] || bmp.has(k) || busy.has(k) || busy.size > 5) continue;
-        busy.add(k);
-        createImageBitmap(blobs[k]).then((b) => { busy.delete(k); if (Math.abs(k - Math.round(frameAt(cur))) > 14) { b.close(); } else bmp.set(k, b); dirty = true; kick(); }, () => busy.delete(k));
+    const stops = beats.map(el => +el.dataset.stop);
+    const keys = [...stops,43], last = stops.at(-1);
+    const photo = $(".hm-set__photo",set);
+    // Hold on the main compositions. 42/43 is a match cut through the monitor.
+    const cues = [[0,0],[.045,0],[.154,22],[.237,22],[.313,42],[.317,43],[.365,53],[.437,53],[.559,82],[.637,82],[.763,102],[.837,102],[.959,130],[1,130]];
+    // Normalized horizontal position of the subject for each mobile pan.
+    const centers = [[0,.344],[12,.332],[22,.35],[42,.5],[43,.5],[53,.687],[63,.41],[70,.51],[78,.694],[82,.694],[92,.53],[102,.329],[112,.488],[130,.599]];
+    function sample(points,x) {
+      for (let i=1;i<points.length;i++) {
+        const [b,v]=points[i], [a,u]=points[i-1];
+        if (x<=b) return u+(v-u)*clamp((x-a)/(b-a));
       }
-      for (const [k, b] of bmp) if (Math.abs(k - want) > 14 && k !== drawn) { if (bmp.size > 4) { b.close(); bmp.delete(k); } }
+      return points.at(-1)[1];
     }
-    function paint() {
-      const want = Math.round(frameAt(cur));
-      feed(want); draw(want);
-      const on = cur >= PHOTO[0] && cur <= PHOTO[1];
-      if (on !== wasPhoto) {
-        shot.classList.toggle("is-on", on);
-        // one soft flash, only going forward, never a strobe
-        if (on && target >= cur - .002 && cur < PHOTO[0] + .06 && performance.now() - lastFlash > 2500) { lastFlash = performance.now(); flash.classList.remove("is-go"); void flash.offsetWidth; flash.classList.add("is-go"); }
-        wasPhoto = on;
+    const stage = $(".hm-set__stage",set);
+    const span = () => Math.max(1,set.offsetHeight - stage.offsetHeight);
+    const read = () => clamp(-set.getBoundingClientRect().top / span());
+    const position = i => scrollY+set.getBoundingClientRect().top+span()*(i/5);
+    let current=0, target=0, prev=0, raf=0, view=false, session=null;
+    const kick = () => { if (view && session && !raf) raf=requestAnimationFrame(tick); };
+    function stop() {
+      cancelAnimationFrame(raf); raf=0; prev=0;
+      if (session) {
+        session.abort.abort();
+        session.images.forEach(im=>im.close());
+        session=null;
       }
-      const b = BEATS.findIndex(([x, y]) => cur >= x && cur <= y);
-      if (b !== beat) {
-        beats.forEach((el, i) => { el.classList.toggle("is-on", i === b); });
-        if (b > 0) tabs.forEach((t) => (+t.dataset.beat === b ? t.setAttribute("aria-current", "true") : t.removeAttribute("aria-current")));
-        else if (b === 0) tabs.forEach((t) => t.removeAttribute("aria-current"));
-        beat = b;
-      }
-    }
-    function tick() {
-      raf = 0; dirty = false;
-      cur += (target - cur) * .2; if (Math.abs(target - cur) < .0004) cur = target;
-      paint();
-      if (cur !== target || dirty) kick();
-    }
-    const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
-    async function load() {
-      if (loading) return; loading = true;
-      const order = [], seen = new Set(), add = (k) => { if (!seen.has(k)) { seen.add(k); order.push(k); } };
-      [0, 22, 43, 53, 82, 102, 130].forEach(add); for (const s of [8, 4, 2, 1]) for (let k = 0; k <= LAST; k += s) add(k);
-      const one = async () => { while (order.length) { const k = order.shift(); try { const r = await fetch(`${BASE}${String(k).padStart(3, "0")}.webp${V}`); if (r.ok) { blobs[k] = await r.blob(); kick(); } } catch (_) {} } };
-      await Promise.all(Array.from({ length: 6 }, one));
+      canvas.width=canvas.height=1;
+      set.classList.remove("is-live");
+      beats.forEach(el=>el.classList.remove("is-on"));
+      photo.classList.remove("is-on");
+      tabs.forEach(el=>el.removeAttribute("aria-current"));
     }
     function setup() {
-      live = mq.matches && !navigator.connection?.saveData && !!window.createImageBitmap;
-      set.classList.toggle("is-live", live);
-      if (!live) return;
-      cv.width = W; cv.height = H; drawn = -1;
-      const still = $(".hm-set__still", set);
-      const first = new Image(); first.onload = () => { if (drawn < 0) cx.drawImage(first, 0, 0, W, H); }; if (scrollY > 8) first.src = still.dataset.src; else addEventListener("scroll", () => { first.src = still.dataset.src; }, { once: true, passive: true });
-      cur = target = read(); paint();
+      stop();
+      if (!ctx || !mq.matches || navigator.connection?.saveData) return;
+      const mobile = narrow.matches;
+      if(!mobile) box.style.removeProperty("--pan");
+      // The optional 4K review URL keeps every frame at its rendered size.
+      // Default playback reserves UHD for the stills on high-density displays.
+      const full4k = !mobile && (set.dataset.quality==="4k" || new URLSearchParams(location.search).get("studio")==="4k");
+      const ultra = full4k || (!mobile && innerWidth*devicePixelRatio>=2700);
+      const width = mobile ? 960 : ultra ? 3840 : 1920;
+      canvas.width=width; canvas.height=width*9/16;
+      set.classList.add("is-live");
+      session={mobile,ultra,full4k,abort:new AbortController(),images:new Map(),pending:new Set(),
+        blobs:new Map(),queue:[],last:-1,loading:false,photoReady:false,attempts:0};
+      current=target=read();
+      if (view) load(session);
+      kick();
     }
+    // Fetch compressed frames once. Prioritize the six destinations and fill
+    // the gaps progressively. Pending decodes are separate from downloads.
+    async function load(s) {
+      if (!s || s.loading) return;
+      s.loading=true;
+      const url=root+(s.mobile ? "small/" : "")+"campaign.webp";
+      const still=new Image();
+      still.onload=()=>{
+        if (s!==session) return;
+        photo.style.backgroundImage='url("'+url+'")';
+        s.photoReady=true;
+        kick();
+      };
+      still.src=url;
+      const order=new Set(keys);
+      for (const step of [8,4,2,1]) for(let i=0;i<=last;i+=step) order.add(i);
+      // Start with the nearest stop when arriving on a restored scroll position.
+      const now=Math.round(sample(cues,read()));
+      s.queue=[...order].filter(k=>k!==now);
+      s.queue.unshift(now);
+      const fetchOne=async()=>{
+        while (s.queue.length && session===s && view) {
+          const k=s.queue.shift();
+          const profile=s.mobile?"small":(s.full4k || (s.ultra && keys.includes(k)))?"uhd":"hd";
+          const file=String(k).padStart(3,"0")+".webp";
+          try {
+            const r=await fetch(root+profile+"/"+file,{signal:s.abort.signal});
+            if (!r.ok) throw new Error("Unavailable frame");
+            s.blobs.set(k,await r.blob());
+          } catch (_) {
+            if (s.abort.signal.aborted) return;
+            // A missing hero frame can still be shown using its low-bandwidth copy.
+            if (keys.includes(k) && !s.mobile) try {
+              const r=await fetch(root+"small/"+file,{signal:s.abort.signal});
+              if(r.ok) s.blobs.set(k,await r.blob());
+            } catch (_) {}
+          }
+          kick();
+        }
+      };
+      s.download=async()=>{
+        if(s.fetching || s!==session) return;
+        s.fetching=true;
+        await Promise.all(Array.from({length:s.mobile?3:5},fetchOne));
+        s.fetching=false;
+        if (s===session && !s.queue.length && !s.blobs.size) stop();
+        else if (view && s===session && s.queue.length) s.download();
+      };
+      s.download();
+    }
+    function draw(s,want) {
+      // An 8 MP image occupies 32 MiB decoded. Keep only a short moving
+      // window and release unused ImageBitmaps, even on large displays.
+      const radius=s.full4k?2:s.mobile?4:s.ultra?3:5;
+      const nearest=items=>{
+        let best=-1;
+        for (const k of items.keys()) if (best<0 || Math.abs(k-want)<Math.abs(best-want)) best=k;
+        return best;
+      };
+      const closest=s.blobs.has(want)?want:nearest(s.blobs);
+      const toDecode= k=>{
+        if(k<0 || s.pending.size>=(s.full4k?2:3) || !s.blobs.has(k) || s.images.has(k) || s.pending.has(k))return;
+        s.pending.add(k);
+        createImageBitmap(s.blobs.get(k)).then(im=>{
+          if(s!==session || !view) im.close();
+          else s.images.set(k,im);
+        }).catch(()=>{
+          s.blobs.delete(k);
+          if (session===s && ++s.attempts>=5 && !s.images.size) stop();
+        }).finally(()=>{s.pending.delete(k);kick();});
+      };
+      toDecode(closest);
+      const dir=target>=current ? 1:-1;
+      for(let d=1;d<=radius;d++){toDecode(want+d*dir);toDecode(want-d*dir);}
+      const best=nearest(s.images);
+      if (best>=0 && best!==s.last) {
+        ctx.drawImage(s.images.get(best),0,0,canvas.width,canvas.height);
+        s.last=best;
+      }
+      for (const [k,im] of s.images) if (k!==best && Math.abs(k-want)>radius) {im.close();s.images.delete(k);}
+      if (s.mobile) {
+        // Open up the framing on wide views to fit both lights at the start,
+        // then the app, website and camera together at the end.
+        const f=best<0?want:best;
+        const widen=sample([[0,.89],[16,1],[107,1],[130,.84]],f);
+        const scale=Math.min(1,Math.max(widen,set.clientWidth/box.offsetWidth));
+        const width=box.offsetWidth*scale;
+        const room=Math.max(0,(width-set.clientWidth)/2);
+        box.style.setProperty("--zoom",scale.toFixed(4));
+        const pan=clamp((.5-sample(centers,f))*width,-room,room);
+        box.style.setProperty("--pan",pan.toFixed(2)+"px");
+      }
+    }
+    function tick(now) {
+      raf=0;
+      const s=session;
+      if (!view || !s) return;
+      const dt=prev ? Math.min(now-prev,48):16; prev=now;
+      current+=(target-current)*(1-Math.exp(-dt/62));
+      if(Math.abs(target-current)<.0005)current=target;
+      const want=Math.round(sample(cues,current));
+      draw(s,want);
+      const active=Math.round(current*5);
+      const on=Math.abs(current-active/5)<.068;
+      beats.forEach((el,i)=>el.classList.toggle("is-on",on && i===active));
+      tabs.forEach((el,i)=>{
+        if(i===active && !el.hasAttribute("aria-current"))el.setAttribute("aria-current","step");
+        if(i!==active)el.removeAttribute("aria-current");
+      });
+      photo.classList.toggle("is-on",s.photoReady && current>=.361 && current<=.437);
+      if(current!==target) kick();
+      else prev=0;
+    }
+    const move=()=>{ if(session){target=read();kick();} };
+    const near=new IntersectionObserver(([e])=>{
+      view=e.isIntersecting;
+      if(!session)return;
+      if(view) {
+        if(!session.loading)load(session);
+        else session.download?.();
+        current=target=read();kick();
+      } else {
+        session.images.forEach(im=>im.close());
+        session.images.clear();session.last=-1;
+      }
+    },{rootMargin:"55% 0px"});
+    tabs.forEach((tab,i)=>tab.addEventListener("click",()=>{
+      if(!session)return;
+      window.scrollTo({top:position(i),behavior:"smooth"});
+      track("home_set",{beat:tab.textContent.trim()});
+    }));
+    addEventListener("scroll",move,{passive:true});
+    addEventListener("resize",move,{passive:true});
+    mq.addEventListener?.("change",setup);
+    addEventListener("beforeprint",stop);
+    addEventListener("afterprint",setup);
+    narrow.addEventListener?.("change",setup);
+    navigator.connection?.addEventListener?.("change",()=>{
+      if (Boolean(session)===Boolean(navigator.connection.saveData))setup();
+    });
     setup();
-    mq.addEventListener?.("change", setup);
-    addEventListener("scroll", () => { if (live) { target = read(); kick(); } }, { passive: true });
-    addEventListener("resize", () => { if (live) { target = read(); kick(); } }, { passive: true });
-    // stills are only fetched by screens that show them
-    const imgs = $$("img[data-src]", set);
-    const near = new IntersectionObserver((es) => {
-      if (!es.some((e) => e.isIntersecting)) return;
-      if (live) { load(); const ph = $("img", shot); if (!ph.getAttribute("src")) ph.src = ph.dataset.src; }
-      else imgs.forEach((im) => { if (!im.getAttribute("src")) im.src = im.dataset.src; });
-    }, { rootMargin: "150% 0px" });
-    const start = () => near.observe(set);
-    // the hero film loads alone: nothing here is fetched until the visitor starts to scroll
-    const armed = () => { if (scrollY > 8) start(); else addEventListener("scroll", start, { once: true, passive: true }); };
-    document.readyState === "complete" ? armed() : addEventListener("load", armed, { once: true });
-    const to = (p) => window.scrollTo({ top: set.offsetTop + span() * p, behavior: "smooth" });
-    tabs.forEach((t) => t.addEventListener("click", () => { const [a, b] = BEATS[+t.dataset.beat]; to((a + Math.min(b, 1)) / 2); track("home_set", { beat: t.textContent.trim() }); }));
+    set.dataset.ready="yes";
+    near.observe(set);
   }
 
   /* ---------- the laptop ---------- */

@@ -376,17 +376,26 @@
     ui();
   }
 
-  /* ---------- THEATER · every film plays in the page, with sound ---------- */
+  /* ---------- THEATER · films play in the page on request ---------- */
   const th = $("#theater");
   if (th && th.showModal) {
     const scr = $("[data-th-screen]", th);
     const thK = $("[data-th-k]", th), thT = $("[data-th-t]", th), thD = $("[data-th-d]", th);
     const closeBtn = $("[data-th-close]", th);
-    let from = null;
+    let from = null, studioY = null;
+    // Traversing the dialog's history entry can scroll a #set link back
+    // to the opening shot. Keep the viewer at the scene they chose.
+    const restoreStudio = () => {
+      if (studioY === null) return;
+      const top = studioY;
+      studioY = null;
+      requestAnimationFrame(() => window.scrollTo({ top, behavior: "instant" }));
+    };
     const open = (slug, opener) => {
       const f = FILMS[slug];
       if (!f) return false;
       from = opener;
+      studioY = opener.closest("#set") ? scrollY : null;
       th.classList.toggle("is-v", f.ar === "9/16");
       thK.textContent = f.m; thT.textContent = f.t; thD.textContent = f.d;
       // the buttons under an AI film ask for an AI quote
@@ -402,7 +411,8 @@
         player = document.createElement("video");
         player.controls = true; player.playsInline = true; player.preload = "auto";
         if (f.poster) player.poster = f.poster;
-        player.src = `${f.v}-${f.hd && innerWidth >= 1000 ? 1080 : 720}.mp4`;
+        const height = f.height || (f.hd && innerWidth >= 1000 ? 1080 : 720);
+        player.src = `${f.v}-${height}.mp4`;
         player.setAttribute("aria-label", `${f.t}, ${f.m}`);
       } else {
         player = document.createElement("iframe");
@@ -434,6 +444,7 @@
       $("video", scr)?.pause();
       scr.replaceChildren();
       if (history.state?.hmTheater) { closing = true; history.back(); }
+      else restoreStudio();
       root.classList.remove("hm-locked");
       bbHold.del("theater");
       document.dispatchEvent(new CustomEvent("hm-theater", { detail: false }));
@@ -443,7 +454,7 @@
     closeBtn.addEventListener("click", () => th.close());
     // the phone's back gesture closes the film instead of leaving the page
     addEventListener("popstate", () => {
-      if (closing) { closing = false; return; }
+      if (closing) { closing = false; restoreStudio(); return; }
       if (th.open) th.close();
     });
     // a click on the dark around the film closes it

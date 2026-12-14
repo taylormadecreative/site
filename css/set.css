@@ -1,67 +1,202 @@
-/* ============================================================
-   THE SET · one table, filmed in Blender and scrubbed by scroll.
-   The default markup is three stills with their lines (phones,
-   short screens, reduced motion, data saver). .is-live turns it
-   into the sticky film. Also: the laptop and phones in 01 and 05.
-   ============================================================ */
-.hm-set { position: relative; background: #000; color: var(--paper); }
+/* Blue Hour. The six stills are the complete article for print, reduced
+   motion, Save-Data and browsers unable to play the scroll sequence. */
+/* WebKit can crash applying pretty wrapping inside narrow flex rows. */
+@media (max-width: 359px) {
+  .hm p, .hm li { text-wrap: wrap; }
+}
+.hm-set {
+  --edge: max(var(--g), (100% - var(--max-w)) / 2 + var(--g));
+  position: relative;
+  color: var(--paper);
+  background: var(--ink);
+  isolation: isolate;
+  scroll-margin-top: -80px;
+}
 .hm-set__h {
-  font-family: var(--cond); font-weight: 700; font-synthesis: none; text-wrap: balance;
-  font-size: clamp(54px, min(6.7vw, 12vh), 136px); line-height: .9; letter-spacing: -.005em; margin: 0;
+  margin: 0;
+  font: 700 clamp(46px, 7vw, 82px)/.93 var(--cond);
+  letter-spacing: -.005em;
+  font-synthesis: none;
+  text-wrap: balance;
 }
-.hm-set__k { font-weight: 600; font-size: 16px; color: var(--gold); margin: 0 0 14px; }
-.hm-set__p { margin: 20px 0 0; font-size: clamp(17px, 1.35vw, 22px); line-height: 1.4; color: var(--soft-on-ink); max-width: 32ch; }
-.hm-set__p a { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-.hm-set .hm-acts { margin-top: 28px; }
-
-/* stills version */
-.hm-set:not(.is-live) .hm-set__beat[data-film] { display: none; }
-.hm-set__still { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-.hm-set__still[data-src*="set-"] { object-position: 22% 50%; }
-.hm-set__still[data-src*="photo"] { aspect-ratio: 4 / 5; object-position: 50% 92%; }
-.hm-set__still[data-src*="wide-"] { aspect-ratio: 16 / 9; }
-.hm-set:not(.is-live) .hm-set__say { padding: 26px var(--g) 64px; max-width: 640px; }
-.hm-set:not(.is-live) :is(.hm-set__box, .hm-set__flash, .hm-set__bar) { display: none; }
+.hm-set__k {
+  margin: 0 0 14px;
+  font: 600 16px/1.2 var(--body);
+  color: var(--gold);
+}
+.hm-set__p {
+  max-width: 33ch;
+  margin: 18px 0 0;
+  font: 450 clamp(16px,1.3vw,22px)/1.38 var(--body);
+  color: var(--soft-on-ink);
+}
+.hm-set .hm-acts { margin-top: 24px; }
+.hm-set.is-live .hm-set__say .hm-set__play { display: none; }
+.hm-set__say .hm-set__play { margin-top: 12px; }
+.hm-set__links {
+  display: flex; align-items: center; justify-content: center;
+  gap: clamp(16px, 2vw, 36px); flex: none; white-space: nowrap;
+}
+.hm-set .hm-set__play { color: var(--gold); text-decoration: none; }
+.hm-set__play::before {
+  content: ""; width: 0; height: 0;
+  border: 6px solid transparent; border-left: 10px solid currentColor; border-right: none;
+}
+@media (hover:hover) { .hm-set .hm-set__play:hover { color: var(--paper); } }
+.hm-set:not(.is-live) :is(.hm-set__box, .hm-set__bar) { display: none; }
+.hm-set:not(.is-live) .hm-set__beat { max-width: var(--max-w); margin: 0 auto; }
+.hm-set:not(.is-live) .hm-set__say { padding: 24px var(--g) 64px; }
+.hm .hm-set__still { width: 100%; display: block; aspect-ratio: 16 / 9; object-fit: cover; }
+.hm .hm-set__beat[data-stop="53"] .hm-set__still { aspect-ratio: 4 / 3; object-position: 50% 67%; }
 @media (min-width: 760px) {
-  .hm-set:not(.is-live) .hm-set__beat { display: grid; grid-template-columns: 3fr 2fr; align-items: center; }
-  .hm-set:not(.is-live) .hm-set__say { padding: 32px var(--g); }
+  .hm-set:not(.is-live) .hm-set__beat { display: grid; grid-template-columns: 55fr 45fr; align-items: center; }
+  .hm-set:not(.is-live) .hm-set__say { padding: clamp(24px,4vw,64px); }
+  .hm-set:not(.is-live) .hm-set__beat:nth-of-type(odd) { grid-template-columns: 45fr 55fr; }
+  .hm-set:not(.is-live) .hm-set__beat:nth-of-type(odd) .hm-set__still { order: 1; }
+  .hm-set:not(.is-live) .hm-set__h { font-size: clamp(44px,5.4vw,78px); }
+}
+@media (max-width: 759px) {
+  .hm .hm-set__beat:not([data-stop="130"],[data-stop="0"]) .hm-set__still { aspect-ratio: 4/3; }
+  .hm-set__beat[data-stop="22"] .hm-set__still, .hm-set__beat[data-stop="102"] .hm-set__still { object-position: 16% 50%; }
+  .hm-set__beat[data-stop="82"] .hm-set__still { object-position: 100% 50%; }
 }
 
-/* the film */
-.hm-set.is-live { height: 620svh; }
-.is-live .hm-set__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #000; }
-.is-live .hm-set__still { display: none; }
-/* a 16:9 box that always covers the screen: the canvas and the real photograph share it, so they line up */
-.hm-set__box { position: absolute; left: 50%; top: 50%; width: max(100%, calc(100svh * 16 / 9)); aspect-ratio: 16 / 9; transform: translate(-50%, -50%); }
-.hm-set__box canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.hm-set__photo { position: absolute; left: 31.25%; top: 0; width: 37.5%; height: 100%; opacity: 0; transition: opacity .28s ease; box-shadow: 0 0 0 100vmax rgba(8, 8, 10, .62); }
+/* Keep the full width of the wide shots. The vertical fades meet the
+   navigation on taller displays without cutting off the studio lights. */
+.hm-set.is-live { height: 575svh; }
+.is-live .hm-set__stage {
+  position: sticky; top: 0; height: 100svh; overflow: hidden;
+  background: var(--ink); isolation: isolate;
+  max-width: 220svh; margin-inline: auto;
+}
+.is-live .hm-set__box {
+  position: absolute; width: min(100%, 193svh); aspect-ratio: 16/9;
+  left: 50%; top: 50%; transform: translate(-50%,-50%);
+}
+.is-live .hm-set__box::after {
+  content: ""; position: absolute; inset: -1px; pointer-events: none;
+  background: linear-gradient(to bottom,var(--ink),transparent 13%,transparent 82%,var(--ink));
+}
+@media (min-aspect-ratio: 19/10) {
+  .is-live .hm-set__box { mask-image: linear-gradient(to right,transparent,#000 6%,#000 94%,transparent); }
+}
+.hm-set__box canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.hm-set__photo {
+  opacity: 0; position: absolute; inset: 0; pointer-events: none;
+  /* Match the vertical placement and scale of the three original products. */
+  background-repeat: no-repeat; background-position: 87% 64%; background-size: 52% auto;
+  mask-image: linear-gradient(to right, transparent 42%, black 52%, black 87%, transparent 93%);
+  transition: opacity .24s ease;
+}
 .hm-set__photo.is-on { opacity: 1; }
-.hm .hm-set__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.hm-set__flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
-.hm-set__flash.is-go { animation: hm-set-flash .7s ease-out both; }
-@keyframes hm-set-flash { 0% { opacity: 0; } 16% { opacity: .82; } 100% { opacity: 0; } }
-
-.is-live .hm-set__beat { position: absolute; inset: 0; opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity .3s ease, transform .4s var(--ease-out), visibility 0s .3s; pointer-events: none; }
-.is-live .hm-set__beat.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .35s ease, transform .5s var(--ease-out), visibility 0s; }
+.is-live .hm-set__still { display: none; }
+.is-live .hm-set__beat {
+  position: absolute; inset: 0; visibility: hidden; pointer-events: none; opacity: 0;
+  transition: visibility 0s .19s, opacity .19s;
+  background: linear-gradient(90deg,transparent 40%,rgba(4,5,7,.14) 51%,rgba(5,6,8,.80) 71%,rgba(5,6,8,.96));
+}
+.is-live .hm-set__beat.is-on { visibility: visible; opacity: 1; transition: opacity .27s; }
 .is-live .hm-set__beat.is-on a { pointer-events: auto; }
-.is-live .hm-set__say { position: absolute; top: max(calc(var(--nav-h) + 4vh), 12vh); }
-.is-live .hm-set__say--r { left: 57%; right: var(--g); }
-.is-live .hm-set__beat:not([data-film]) > .hm-set__say--r { left: 60%; }
-.is-live .hm-set__say--l { left: calc(max(0px, (100% - var(--max-w)) / 2) + var(--g)); width: 27%; }
-.is-live .hm-set__say--w { left: 51%; right: var(--g); }
-.is-live .hm-set__say--mid { left: calc(max(0px, (100% - var(--max-w)) / 2) + var(--g)); top: 24vh; width: 36%; }
-.is-live .hm-set__say--midr { left: 50%; right: var(--g); top: 24vh; }
-.is-live .hm-set__beat--photo .hm-set__h { font-size: clamp(48px, min(5.6vw, 11vh), 116px); }
+.is-live .hm-set__say {
+  --inset: max(var(--edge),(100% - 180svh)/2 + 3vw);
+  position: absolute; left: 63%; right: var(--inset); top: 48%;
+  transform: translateY(calc(-50% + 12px)); transition: transform .42s var(--ease-out);
+}
+.is-live .is-on .hm-set__say { transform: translateY(-50%); }
+.is-live .hm-set__h { font-size: clamp(52px,min(6.15vw,10.7svh),125px); }
+.is-live [data-stop="0"] .hm-set__say { left: 66%; }
+.is-live [data-stop="0"] .hm-set__h { font-size: clamp(55px,min(6.5vw,10.4svh),128px); }
+.is-live [data-stop="0"] { background: linear-gradient(90deg,transparent 47%,rgba(4,5,7,.22) 57%,rgba(5,6,8,.86) 70%,rgba(5,6,8,.94)); }
+.is-live :is([data-stop="53"],[data-stop="82"]) {
+  background: linear-gradient(90deg,rgba(5,6,8,.96),rgba(5,6,8,.74) 32%,transparent 50%);
+}
+.is-live :is([data-stop="53"],[data-stop="82"]) .hm-set__say { left: var(--inset); right: 59%; }
+.is-live [data-stop="102"] .hm-set__say { left: 55%; }
+.is-live [data-stop="130"] { background: radial-gradient(ellipse 47% 55% at 89% 21%,rgba(3,5,8,.96) 0%,rgba(3,5,7,.72) 54%,transparent 92%); }
+.is-live [data-stop="130"] .hm-set__say { top: 32%; left: 63%; }
+.is-live [data-stop="130"] .hm-set__h { font-size: clamp(48px,min(5.3vw,8.6svh),110px); }
+.hm-set__bar {
+  position: absolute; bottom: 0; width: 100%; z-index: 2;
+  display: flex; align-items: end; justify-content: space-between; gap: 28px;
+  padding: 70px var(--edge) clamp(12px,2svh,34px);
+  background: linear-gradient(0deg,var(--ink) 0,rgba(8,8,10,.67) 51%,transparent);
+  pointer-events: none;
+}
+.hm-set__tabs { display: grid; grid-template-columns: repeat(6,minmax(max-content,1fr)); width: min(73%,1000px); gap: 8px; }
+.hm-set__tab {
+  text-align: left; background: none; color: var(--soft-on-ink);
+  padding: 0 4px 0 0; position: relative; min-height: 46px;
+  border: none; cursor: pointer; font: 550 clamp(14px,1.12vw,18px)/1 var(--body);
+}
+.hm-set__tab::before, .hm-set__tab::after {
+  content:""; position: absolute; inset: 0 0 auto; height: 2px;
+  background: rgba(245,242,234,.31);
+}
+.hm-set__tab::after { background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .28s ease; }
+.hm-set__tab[aria-current]::after { transform: scaleX(1); }
+.hm-set__tab[aria-current], .hm-set__bar .hm-link { color: var(--paper); }
+.hm-set__tab[aria-current] { font-weight: 700; }
+.hm-set__bar :is(a,button) { pointer-events: auto; }
+.hm-set__bar :is(a,button):focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.hm-set__bar .hm-link { font-size: clamp(14px,1.12vw,17px); }
+@media (hover:hover) { .hm-set__tab:hover { color: var(--gold); } }
 
-/* where you are, and the way out */
-.hm-set__bar { pointer-events: none; position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 96px calc(max(0px, (100% - var(--max-w)) / 2) + var(--g)) 18px; background: linear-gradient(to top, rgba(0, 0, 0, .88) 12%, rgba(0, 0, 0, .6) 48%, transparent); }
-.hm-set__tabs { display: flex; gap: 4px 26px; }
-.hm-set__tab { min-height: 44px; padding: 0; font: 600 16px/1 var(--body); color: var(--soft-on-ink); border: 0; background: none; cursor: pointer; box-shadow: inset 0 0 0 transparent; text-underline-offset: 8px; transition: color .2s ease; }
-.hm-set__tab[aria-current="true"] { color: var(--paper); text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; }
-@media (hover: hover) and (pointer: fine) { .hm-set__tab:hover { color: var(--paper); } }
-.hm-set__bar .hm-link { color: var(--paper); }
-.hm-set__bar :is(a, button) { pointer-events: auto; }
+/* On phones the camera occupies its own area above the caption.
+   The playhead pans the landscape frames to follow the active subject. */
+@media (max-width: 959px) {
+  .hm-set.is-live { height: 495svh; }
+  .is-live .hm-set__stage {
+    --media-h: min(47svh,93vw);
+    --pad: clamp(20px,5.5vw,52px);
+  }
+  .is-live .hm-set__box {
+    top: var(--nav-h); height: var(--media-h); width: auto; max-width: none;
+    transform: translateX(calc(-50% + var(--pan,0px))) scale(var(--zoom,1));
+    transform-origin: center 32%;
+  }
+  .is-live .hm-set__box::after {
+    background: linear-gradient(to bottom,var(--ink),transparent 9%,transparent 79%,var(--ink));
+  }
+  .hm-set.is-live .hm-set__beat { background: none; }
+  .hm-set.is-live .hm-set__beat .hm-set__say {
+    top: calc(var(--nav-h) + var(--media-h) + clamp(16px,3.4svh,34px));
+    left: var(--pad); right: var(--pad); transform: translateY(7px);
+  }
+  .hm-set.is-live .hm-set__beat.is-on .hm-set__say { transform: none; }
+  .hm-set.is-live .hm-set__beat .hm-set__h { font-size: min(14.35vw,7.15svh,76px); max-width: 18ch; }
+  .hm-set__k { font-size: 15px; margin-bottom: 8px; }
+  .hm-set__p { margin-top: 12px; font-size: 16px; }
+  .hm-set .hm-acts { margin-top: 16px; }
+  .hm-set__bar {
+    padding: 0 var(--pad) max(6px,env(safe-area-inset-bottom));
+    flex-direction: column; gap: 0; align-items: stretch;
+    background: none;
+  }
+  .hm-set__tabs { width: 100%; gap: 5px; grid-template-columns: repeat(4,minmax(max-content,1fr)); }
+  .hm-set__tab { font-size: clamp(13px,3.55vw,17px); text-align: center; padding: 0 2px; }
+  .hm-set__tab:is(:first-child,:last-child) { display: none; }
+  .hm-set__bar .hm-link { align-self: center; font-size: 14px; }
+}
+@media (max-width:959px) and (max-height:775px) {
+  .is-live .hm-set__stage { --media-h: min(39svh,78vw); }
+  .hm-set.is-live .hm-set__beat .hm-set__h { font-size: min(12vw,6.25svh); }
+  .hm-set__p { font-size: 15px; }
+  .hm-set.is-live .hm-set__beat .hm-set__say { top: calc(var(--nav-h) + var(--media-h) + 14px); }
+}
 
+@media (max-width:959px) and (min-aspect-ratio: 4/5) {
+  .is-live .hm-set__stage { --media-h: min(47svh,56.25vw); }
+  .hm-set.is-live .hm-set__beat .hm-set__say { top: calc(var(--nav-h) + var(--media-h) + 8px); }
+  .hm-set.is-live .hm-set__beat .hm-set__h { font-size: 6svh; max-width: none; }
+  .hm-set__p { max-width: none; }
+}
+@media (max-width:959px) and (min-width: 560px) and (min-height: 776px) {
+  .hm-set.is-live .hm-set__beat .hm-set__h { font-size: min(6.5svh,72px); max-width: 24ch; }
+}
+@media print {
+  .hm-set.is-live { height: auto; }
+  .hm-set__beat { break-inside: avoid; }
+}
 /* ---------- 01 · the websites on one real-light laptop ---------- */
 .hm-lap__stage { position: relative; aspect-ratio: 1380 / 1080; }
 .hm-lap__frame { position: absolute; inset: 0; width: 100%; height: 100% !important; pointer-events: none; }
