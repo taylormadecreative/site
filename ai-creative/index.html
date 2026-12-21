@@ -237,7 +237,7 @@
   "publisher": {
     "@id": "https://www.taylormadecreative.net/#studio"
   },
-  "dateModified": "2026-11-10",
+  "dateModified": "2026-12-21",
   "about": {
     "@id": "https://www.taylormadecreative.net/ai-creative/#service"
   }
@@ -253,6 +253,27 @@
     {
       "@type": "ListItem",
       "position": 1,
+      "item": {
+        "@type": "VideoObject",
+        "name": "Second Wind · AI spec commercial for Sprite",
+        "description": "A 45-second AI spec commercial for Sprite: a soccer match in a stadium on the moon against a team of monsters, and the one drink that gives the player his second wind. Every shot was generated with AI and directed in-house.",
+        "thumbnailUrl": [
+          "https://www.taylormadecreative.net/assets/img/films/ai-sprite-1920.webp"
+        ],
+        "uploadDate": "2026-12-21",
+        "duration": "PT45S",
+        "contentUrl": "https://www.taylormadecreative.net/assets/video/full/ai-sprite-1080.mp4",
+        "productionCompany": {
+          "@id": "https://www.taylormadecreative.net/#studio"
+        },
+        "creator": {
+          "@id": "https://www.taylormadecreative.net/#nelson"
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
       "item": {
         "@type": "VideoObject",
         "name": "Hide & Haunt · AI commercial",
@@ -273,7 +294,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 2,
+      "position": 3,
       "item": {
         "@type": "VideoObject",
         "name": "World of Baths · AI story ad",
@@ -294,7 +315,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 3,
+      "position": 4,
       "item": {
         "@type": "VideoObject",
         "name": "While You Live · AI story ad",
@@ -317,16 +338,18 @@
 }
   </script>
   <style>
-    /* AI video page: three films in one strip, all the same height */
+    /* AI video page: one full-width film, then three films in one strip, all the same height */
     .aiw { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 14px; }
-    .aiw > li:first-child { grid-column: 1 / -1; }
-    @media (min-width: 820px) { .aiw { grid-template-columns: 3.1605fr 1fr 1fr; gap: clamp(14px, 1.6vw, 24px); } .aiw > li:first-child { grid-column: auto; } }
+    .aiw > li.aiw-w { grid-column: 1 / -1; }
+    @media (min-width: 820px) { .aiw { grid-template-columns: 3.1605fr 1fr 1fr; gap: clamp(14px, 1.6vw, 24px); } .aiw > li.aiw-w { grid-column: auto; } .aiw > li.aiw-full { grid-column: 1 / -1; margin-bottom: clamp(16px, 2vw, 32px); } }
     .aiw video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 12px; background: var(--ink-2); box-shadow: 0 0 0 1px rgba(245, 242, 234, .1); }
-    .aiw > li:first-child video { aspect-ratio: 16 / 9; }
+    .aiw > li.aiw-w video { aspect-ratio: 16 / 9; }
+    .aiw > li.aiw-full { grid-column: 1 / -1; }
+    .aiw > li.aiw-full video { aspect-ratio: 16 / 9; }
     .aiw h3 { margin-top: 16px; font-family: var(--font-b); font-weight: 700; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.2; }
     .aiw .aiw-k { margin-top: 4px; font-size: 14.5px; line-height: 1.45; color: var(--smoke); }
     .aiw .aiw-d { margin-top: 10px; font-size: 15.5px; line-height: 1.55; color: var(--smoke); max-width: 56ch; }
-    @media (max-width: 819px) { .aiw > li:not(:first-child) .aiw-d { display: none; } }
+    @media (max-width: 819px) { .aiw > li:not(.aiw-w):not(.aiw-full) .aiw-d { display: none; } }
     .aiw-note { margin-top: clamp(24px, 3vw, 40px); font-size: 15px; color: var(--smoke); max-width: 64ch; }
   </style>
 </head>
@@ -456,10 +479,16 @@
       <div class="rule"></div>
       <div class="act-head reveal">
         <h2 class="display">What does AI video look like?</h2>
-        <span class="slate">3 FILMS · SOUND ON</span>
+        <span class="slate">4 FILMS · SOUND ON</span>
       </div>
       <ul class="aiw">
-        <li class="reveal">
+        <li class="reveal aiw-full">
+          <video controls playsinline preload="none" poster="../assets/img/films/ai-sprite-1280.webp" width="1280" height="720" aria-label="Second Wind, AI spec commercial for Sprite, 0:45. A soccer player in a black kit leaps for the ball against a team of monsters in red jerseys, in a stadium on the moon with Earth in the sky"><source src="../assets/video/full/ai-sprite-1080.mp4" type="video/mp4" media="(min-width: 1000px)"><source src="../assets/video/full/ai-sprite-720.mp4" type="video/mp4"></video>
+          <h3>Second Wind</h3>
+          <p class="aiw-k">AI spec commercial · Sprite · 0:45</p>
+          <p class="aiw-d">A 45-second AI spec commercial for Sprite: a soccer match in a stadium on the moon against a team of monsters, and the one drink that gives the player his second wind. Every shot was generated with AI and directed in-house.</p>
+        </li>
+        <li class="reveal aiw-w">
           <video controls playsinline preload="none" poster="../assets/img/films/ai-haunt-1280.webp" width="1280" height="720" aria-label="Hide &amp; Haunt, AI commercial, 1:00. AI commercial for the Hide &amp; Haunt attraction: five teenagers walk through tall gates into a foggy street at night"><source src="../assets/video/full/ai-haunt-1080.mp4" type="video/mp4" media="(min-width: 1000px)"><source src="../assets/video/full/ai-haunt-720.mp4" type="video/mp4"></video>
           <h3>Hide &amp; Haunt</h3>
           <p class="aiw-k">AI commercial · Entertainment attraction · 1:00</p>
@@ -478,7 +507,7 @@
           <p class="aiw-d">A vertical AI story ad for a Taylormade Academy workshop: a salon owner, a contractor, a woodworker and a pitmaster keep working while their AI agents handle the busywork.</p>
         </li>
       </ul>
-      <p class="aiw-note reveal">Every person, place and shot in these three films was generated with AI, then directed, cut and scored in-house.</p>
+      <p class="aiw-note reveal">Every person, place and shot in these four films was generated with AI, then directed, cut and scored in-house.</p>
     </div>
   </section>
 
